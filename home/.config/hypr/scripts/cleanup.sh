@@ -9,6 +9,6 @@
 
 # Remove gamemode flag
 if [ -f ~/.cache/gamemode ]; then
-    rm ~/.cache/gamemode
-    echo ":: ~/.cache/gamemode removed"
+  rm ~/.config/misc/settings/gamemode-enabled
+  echo ":: ~/.config/misc/settings/gamemode-enabled"
 fi
