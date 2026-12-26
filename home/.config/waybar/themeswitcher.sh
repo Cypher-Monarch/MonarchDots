@@ -5,7 +5,6 @@
 #   | | | | | |  __/ | | | | |  __/\__ \\ V  V /| | || (__| | | |  __/ |
 #   |_| |_| |_|\___|_| |_| |_|\___||___/ \_/\_/ |_|\__\___|_| |_|\___|_|
 #
-# by Stephan Raabe (2024)
 # -----------------------------------------------------
 
 # -----------------------------------------------------
@@ -26,30 +25,27 @@ listNames2=""
 sleep 0.2
 options=$(find $themes_path -maxdepth 2 -type d)
 for value in $options; do
-    if [ ! $value == "$HOME/.config/waybar/themes/assets" ]; then
-        if [ ! $value == "$themes_path" ]; then
-            if [ $(find $value -maxdepth 1 -type d | wc -l) = 1 ]; then
-                result=$(echo $value | sed "s#$HOME/.config/waybar/themes/#/#g")
-                IFS='/' read -ra arrThemes <<<"$result"
-                listThemes[${#listThemes[@]}]="/${arrThemes[1]};$result"
-                if [ -f $themes_path$result/config.sh ]; then
-                    source $themes_path$result/config.sh
-                    listNames+="$theme_name\n"
-                    listNames2+="$theme_name~"
-                else
-                    listNames+="/${arrThemes[1]};$result\n"
-                    listNames2+="/${arrThemes[1]};$result~"
-                fi
-            fi
+  if [ ! $value == "$HOME/.config/waybar/themes/assets" ]; then
+    if [ ! $value == "$themes_path" ]; then
+      if [ $(find $value -maxdepth 1 -type d | wc -l) = 1 ]; then
+        result=$(echo $value | sed "s#$HOME/.config/waybar/themes/#/#g")
+        IFS='/' read -ra arrThemes <<<"$result"
+        listThemes[${#listThemes[@]}]="/${arrThemes[1]};$result"
+        if [ -f $themes_path$result/config.sh ]; then
+          source $themes_path$result/config.sh
+          listNames+="$theme_name\n"
+          listNames2+="$theme_name~"
+        else
+          listNames+="/${arrThemes[1]};$result\n"
+          listNames2+="/${arrThemes[1]};$result~"
         fi
+      fi
     fi
+  fi
 done
 
-# Dynamic is a Waybar-only preset. It deliberately reuses the GruvBox
-# config/modules while loading ~/.config/waybar/dynamic/style.css.
-listThemes[${#listThemes[@]}]="/GruvBox;/dynamic"
-listNames+="Dynamic\n"
-listNames2+="/GruvBox;/dynamic~"
+listThemes[${#listThemes[@]}]="/dynamic;/dynamic"
+listNames2+="/dynamic;/dynamic~"
 
 # -----------------------------------------------------
 # Show rofi dialog
@@ -64,7 +60,7 @@ read -ra array <<<"$input"
 # Set new theme by writing the theme information to ~/.config/misc/settings/waybar-theme.sh
 # -----------------------------------------------------
 if [ "$choice" ]; then
-    echo "Loading waybar theme..."
-    echo "${listThemes[$choice + 1]}" >~/.config/misc/settings/waybar-theme.sh
-    ~/.config/waybar/launch.sh
+  echo "Loading waybar theme..."
+  echo "${listThemes[$choice + 1]}" >~/.config/misc/settings/waybar-theme.sh
+  ~/.config/waybar/launch.sh
 fi

@@ -11,7 +11,7 @@ set = false
 
 [templates.waybar]
 input_path = "~/.config/matugen/templates/waybar.css"
-output_path = "~/.config/waybar/dynamic/style.css"
+output_path = "~/.config/waybar/themes/dynamic/style.css"
 
 # ─────────────────────────────────────────────
 # Rofi
@@ -114,9 +114,7 @@ output_path = "~/.dircolors"
 input_path = "~/.config/matugen/templates/qt-colors"
 output_path = "~/.local/share/color-schemes/dynamic.colors"
 
-
-
-# BEGIN dynamic-gtk-theme (managed by dynamic-gtk-theme)
+# dynamic-gtk-theme
 [templates.dynamic_gtk3]
 input_path = "~/.config/matugen/templates/dynamic/gtk3.css"
 output_path = "~/.local/share/themes/dynamic/gtk-3.0/gtk.css"
@@ -132,18 +130,13 @@ output_path = "~/.local/share/themes/dynamic/gtk-4.0/gtk.css"
 [templates.dynamic_gtk4_dark]
 input_path = "~/.config/matugen/templates/dynamic/gtk4.css"
 output_path = "~/.local/share/themes/dynamic/gtk-4.0/gtk-dark.css"
-# END dynamic-gtk-theme
 
 # Zed dynamic theme
-# Add this block to ~/.config/matugen/config.toml.
-# The installer appends it automatically if it is not already present.
-
 [templates.zed_dynamic]
 input_path = "~/.config/matugen/templates/zed-dynamic.json"
 output_path = "~/.config/zed/themes/dynamic.json"
 
 # Neovim dynamic colourscheme
-# Matugen template for the generated Neovim colourscheme.
 [templates.nvim_dynamic]
 input_path = "~/.config/matugen/templates/nvim-dynamic.lua"
 output_path = "~/.config/nvim/colors/dynamic.lua"
@@ -157,7 +150,6 @@ post_hook = "~/.local/bin/lightning-matugen-apply"
 input_path = "~/.config/matugen/templates/zapfast.json"
 output_path = "~/.config/zapfast/themes/dynamic.json"
 
-# Add this block to ~/.config/matugen/config.toml
 [templates.btop]
 input_path = "~/.config/matugen/templates/btop.theme"
 output_path = "~/.config/btop/themes/dynamic.theme"
@@ -170,7 +162,6 @@ output_path = "~/.config/cyphergate/themes/dynamic.qss"
 input_path = "~/.config/matugen/templates/cyphergate-settings.json"
 output_path = "~/.config/cyphergate/settings.json"
 
-# Merge this block into ~/.config/matugen/config.toml
 [templates.powerlevel10k]
 input_path = "~/.config/matugen/templates/p10k.zsh"
 output_path = "~/.p10k.zsh"

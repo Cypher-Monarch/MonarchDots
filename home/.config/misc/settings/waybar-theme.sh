@@ -1,1 +1,1 @@
-/GruvBox;/dynamic
+/dynamic;/dynamic
