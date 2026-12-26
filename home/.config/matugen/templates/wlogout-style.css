@@ -1,0 +1,105 @@
+/*
+          _                         _
+__      _| | ___   __ _  ___  _   _| |_
+\ \ /\ / / |/ _ \ / _` |/ _ \| | | | __|
+ \ V  V /| | (_) | (_| | (_) | |_| | |_
+  \_/\_/ |_|\___/ \__, |\___/ \__,_|\__|
+                  |___/
+
+by Stephan Raabe (2023)
+-----------------------------------------------------
+*/
+
+/* -----------------------------------------------------
+ * Import Pywal colors
+ * ----------------------------------------------------- */
+/* Colors are generated inline by Matugen. */
+
+/* -----------------------------------------------------
+ * General
+ * ----------------------------------------------------- */
+
+* {
+    font-family: "JetBrainsMono Nerd Font", FontAwesome, Roboto, Helvetica, Arial, sans-serif;
+    background-image: none;
+    transition: 20ms;
+    box-shadow: none;
+}
+
+window {
+    background: url("../misc/cache/blurred_wallpaper.png");
+    background-size: cover;
+    font-size: 16pt;
+    color: {{colors.on_surface.dark.hex}}; /* Gruvbox light cream */
+}
+
+button {
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 20%;
+    background-color: rgba({{colors.surface.dark.red}}, {{colors.surface.dark.green}}, {{colors.surface.dark.blue}}, 0); /* Gruvbox dark bg transparent */
+    animation: gradient_f 20s ease-in infinite;
+    border-radius: 80px;
+    border: 0px;
+    transition: all 0.3s cubic-bezier(.55, 0.0, .28, 1.682), box-shadow 0.2s ease-in-out, background-color 0.2s ease-in-out;
+}
+
+button:focus {
+    background-size: 22%;
+
+    border: 3px solid {{colors.primary.dark.hex}};
+
+    box-shadow:
+        0 0 35px rgba({{colors.primary.dark.red}}, {{colors.primary.dark.green}}, {{colors.primary.dark.blue}}, 0.45);
+}
+
+button:hover {
+    background-color: {{colors.primary.dark.hex}}; /* Gruvbox orange */
+    opacity: 0.8;
+    color: {{colors.on_surface.dark.hex}}; /* light cream text */
+    background-size: 30%;
+    margin: 30px;
+    border-radius: 80px;
+    box-shadow: 0 0 50px rgba({{colors.primary.dark.red}}, {{colors.primary.dark.green}}, {{colors.primary.dark.blue}}, 0.5); /* soft orange shadow */
+}
+
+button span {
+    font-size: 1.2em;
+}
+
+#lock {
+    margin: 10px;
+    border-radius: 20px;
+    background-image: image(url("icons/lock.png"));
+}
+
+#logout {
+    margin: 10px;
+    border-radius: 20px;
+    background-image: image(url("icons/logout.png"));
+}
+
+#suspend {
+    margin: 10px;
+    border-radius: 20px;
+    background-image: image(url("icons/suspend.png"));
+}
+
+#hibernate {
+    margin: 10px;
+    border-radius: 20px;
+    background-image: image(url("icons/hibernate.png"));
+}
+
+#shutdown {
+    margin: 10px;
+    border-radius: 20px;
+    background-image: image(url("icons/shutdown.png"));
+}
+
+#reboot {
+    margin: 10px;
+    border-radius: 20px;
+    background-image: image(url("icons/reboot.png"));
+}
+

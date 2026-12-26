@@ -10,8 +10,8 @@ hl.config({
         gaps_out = 5,
         border_size = 2,
         col = {
-            active_border = { colors = { "rgba(fabd2fff)", "rgba(fe8019ff)" }, angle = 45 },
-            inactive_border = "rgba(3c3836ff)",
+            active_border = { colors = { "rgba(ffb77bff)", "rgba(c4cb97ff)" }, angle = 45 },
+            inactive_border = "rgba(312822ff)",
         },
         layout = "scrolling",
         resize_on_border = true,

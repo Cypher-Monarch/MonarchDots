@@ -1,0 +1,26 @@
+{
+  "base": "dark",
+  "colors": {
+    "window": "{{ colors.surface.dark.hex }}",
+    "panel": "{{ colors.surface_container_low.dark.hex }}",
+    "surface": "{{ colors.surface_container.dark.hex }}",
+    "surface_hover": "{{ colors.surface_container_high.dark.hex }}",
+    "surface_active": "{{ colors.surface_container_highest.dark.hex }}",
+    "outline": "{{ colors.outline_variant.dark.hex }}",
+    "text": "{{ colors.on_surface.dark.hex }}",
+    "secondary": "{{ colors.on_surface_variant.dark.hex }}",
+    "dim": "{{ colors.outline.dark.hex }}",
+    "accent": "{{ colors.primary.dark.hex }}",
+    "accent_hover": "{{ colors.primary_container.dark.hex }}",
+    "on_accent": "{{ colors.on_primary.dark.hex }}",
+    "danger": "{{ colors.error.dark.hex }}",
+    "warning": "{{ colors.tertiary.dark.hex }}",
+    "overlay": "{{ colors.surface_container_high.dark.hex }}",
+    "shadow": "{{ colors.shadow.dark.hex }}",
+    "chat": "{{ colors.surface.dark.hex }}",
+    "bubble_in": "{{ colors.surface_container_low.dark.hex }}",
+    "bubble_out": "{{ colors.primary_container.dark.hex }}",
+    "link": "{{ colors.primary.dark.hex }}",
+    "read": "{{ colors.secondary.dark.hex }}"
+  }
+}

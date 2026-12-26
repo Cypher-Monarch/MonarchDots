@@ -1,0 +1,34 @@
+window {
+  background: rgba({{colors.surface.dark.red}}, {{colors.surface.dark.green}}, {{colors.surface.dark.blue}}, 0.5); /* Gruvbox dark */
+  border-radius: 14px;
+  border: 2px solid rgba({{colors.primary.dark.red}}, {{colors.primary.dark.green}}, {{colors.primary.dark.blue}}, 0.35); /* Gruvbox yellow border */
+}
+
+#box {
+  padding: 14px 18px;
+  background: transparent;
+  border: none;
+}
+
+#active {
+  border-bottom: 2px solid rgba({{colors.primary.dark.red}}, {{colors.primary.dark.green}}, {{colors.primary.dark.blue}}, 0.8); /* underline active icon */
+}
+
+button, image {
+  all: unset; /* strip GTK styling */
+  color: {{colors.primary.dark.hex}}; /* Gruvbox yellow */
+}
+
+button {
+  color: {{colors.primary.dark.hex}};
+  margin: 0 4px;
+}
+
+button:hover {
+  color: {{colors.tertiary.dark.hex}}; /* Gruvbox orange on hover */
+}
+
+button:focus {
+  outline: none;
+}
+

@@ -1,0 +1,13 @@
+[color]
+background = '{{colors.surface.dark.hex}}'
+foreground = '{{colors.on_surface.dark.hex}}'
+
+gradient = 1
+gradient_color_1 = '{{colors.primary.dark.hex}}'
+gradient_color_2 = '{{colors.primary_container.dark.hex}}'
+gradient_color_3 = '{{colors.secondary.dark.hex}}'
+gradient_color_4 = '{{colors.secondary_container.dark.hex}}'
+gradient_color_5 = '{{colors.tertiary.dark.hex}}'
+gradient_color_6 = '{{colors.tertiary_container.dark.hex}}'
+gradient_color_7 = '{{colors.on_surface_variant.dark.hex}}'
+gradient_color_8 = '{{colors.on_surface.dark.hex}}'

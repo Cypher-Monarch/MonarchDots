@@ -1,0 +1,154 @@
+#!/usr/bin/env python3
+"""Apply Matugen's generated Lightning custom theme to Lightning's QSettings INI."""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import re
+import shutil
+import sys
+import tempfile
+from pathlib import Path
+
+
+def discover_config() -> Path:
+    explicit = os.environ.get("LIGHTNING_CONFIG")
+    if explicit:
+        p = Path(explicit).expanduser()
+        if p.is_file():
+            return p
+        raise RuntimeError(f"LIGHTNING_CONFIG does not point to a file: {p}")
+
+    roots = [Path(os.environ.get("XDG_CONFIG_HOME", "~/.config")).expanduser()]
+    flatpak = Path("~/.var/app/org.lightning_matrix.Lightning/config").expanduser()
+    if flatpak.exists():
+        roots.append(flatpak)
+    found: list[Path] = []
+    for root in roots:
+        if root.exists():
+            found.extend(p for p in root.rglob("matrix-client.conf") if p.is_file())
+    # Deduplicate symlink-equivalent paths.
+    found = sorted({p.resolve() for p in found})
+    if len(found) == 1:
+        return found[0]
+    if not found:
+        raise RuntimeError(
+            "Could not find matrix-client.conf. Set LIGHTNING_CONFIG or pass --config."
+        )
+    paths = "\n  ".join(str(p) for p in found)
+    raise RuntimeError(
+        "Found more than one matrix-client.conf; choose one with --config:\n  " + paths
+    )
+
+
+def qsettings_string(value: object) -> str:
+    # QSettings INI string representation: a quoted string with JSON quotes escaped.
+    return json.dumps(json.dumps(value, ensure_ascii=False, separators=(",", ":")))
+
+
+def load_theme(path: Path) -> list[dict]:
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        raise RuntimeError(f"Cannot read generated theme JSON {path}: {exc}") from exc
+    if not isinstance(data, list) or len(data) != 1 or not isinstance(data[0], dict):
+        raise RuntimeError("Generated theme must be a JSON array containing exactly one theme object.")
+    theme = data[0]
+    if theme.get("name") != "Dynamic" or str(theme.get("id")) != "1":
+        raise RuntimeError("Generated theme has an unexpected name or ID.")
+    colors = theme.get("colors")
+    if not isinstance(colors, dict) or not colors:
+        raise RuntimeError("Generated theme has no color map.")
+    invalid = [k for k, v in colors.items()
+               if not isinstance(v, str) or not re.fullmatch(r"#[0-9A-Fa-f]{6}", v)]
+    if invalid:
+        raise RuntimeError("Invalid #RRGGBB values for: " + ", ".join(invalid))
+    return data
+
+
+def update_config(config: Path, theme: list[dict]) -> None:
+    original = config.read_text(encoding="utf-8")
+    newline = "\r\n" if "\r\n" in original else "\n"
+    lines = original.splitlines(keepends=True)
+    theme_value = qsettings_string(theme)
+    changed = 0
+    section = ""
+    in_accounts = False
+
+    for i, line in enumerate(lines):
+        stripped = line.strip()
+        if stripped.startswith("[") and stripped.endswith("]"):
+            section = stripped[1:-1]
+            in_accounts = section == "accounts"
+            continue
+        if not stripped or stripped.startswith((";", "#")) or "=" not in line:
+            continue
+        key, _value = line.rstrip("\r\n").split("=", 1)
+        target = False
+        new_value = None
+        if section == "appearance" and key == "customThemeList":
+            target, new_value = True, theme_value
+        elif section == "appearance" and key == "customThemeActive":
+            target, new_value = True, "1"
+        elif in_accounts and key.endswith(r"\appearance\customThemeList"):
+            target, new_value = True, theme_value
+        elif in_accounts and key.endswith(r"\appearance\customThemeActive"):
+            target, new_value = True, "1"
+        if target:
+            lines[i] = f"{key}={new_value}{newline}"
+            changed += 1
+
+    if changed == 0:
+        raise RuntimeError(
+            "No Lightning custom-theme settings were found. Expected [appearance] "
+            "customThemeList or account-scoped \\appearance\\customThemeList entries."
+        )
+
+    # Keep a single pristine backup; wallpaper changes should not create an archive storm.
+    backup = config.with_suffix(config.suffix + ".before-matugen")
+    if not backup.exists():
+        shutil.copy2(config, backup)
+
+    config.parent.mkdir(parents=True, exist_ok=True)
+    fd, tmp_name = tempfile.mkstemp(prefix=config.name + ".", suffix=".tmp", dir=config.parent)
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8", newline="") as stream:
+            stream.write("".join(lines))
+            stream.flush()
+            os.fsync(stream.fileno())
+        shutil.copystat(config, tmp_name)
+        os.replace(tmp_name, config)
+    except Exception:
+        try:
+            os.unlink(tmp_name)
+        except FileNotFoundError:
+            pass
+        raise
+    print(f"Applied Lightning Dynamic theme to {changed} setting(s) in {config}")
+    print(f"Original config backup: {backup}")
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--config", type=Path, help="Path to matrix-client.conf")
+    parser.add_argument(
+        "--theme", type=Path,
+        default=Path("~/.config/lightning-matugen/theme.json").expanduser(),
+        help="Matugen-generated theme JSON (default: ~/.config/lightning-matugen/theme.json)",
+    )
+    args = parser.parse_args()
+    try:
+        config = args.config.expanduser() if args.config else discover_config()
+        if not config.is_file():
+            raise RuntimeError(f"Lightning config does not exist: {config}")
+        theme = load_theme(args.theme.expanduser())
+        update_config(config, theme)
+    except Exception as exc:
+        print(f"lightning-matugen-apply: {exc}", file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

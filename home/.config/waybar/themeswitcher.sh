@@ -45,6 +45,12 @@ for value in $options; do
     fi
 done
 
+# Dynamic is a Waybar-only preset. It deliberately reuses the GruvBox
+# config/modules while loading ~/.config/waybar/dynamic/style.css.
+listThemes[${#listThemes[@]}]="/GruvBox;/dynamic"
+listNames+="Dynamic\n"
+listNames2+="/GruvBox;/dynamic~"
+
 # -----------------------------------------------------
 # Show rofi dialog
 # -----------------------------------------------------

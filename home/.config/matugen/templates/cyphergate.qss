@@ -1,0 +1,384 @@
+/* CypherGate — Everforest */
+
+QWidget#mainWindow {
+    background-color: {{ colors.surface.dark.hex }};
+    color: {{ colors.on_surface.dark.hex }};
+    font-family: "JetBrains Mono";
+    font-size: 14px;
+}
+
+QWidget {
+    background-color: {{ colors.surface_container_low.dark.hex }};
+    color: {{ colors.on_surface.dark.hex }};
+    font-family: "JetBrains Mono";
+}
+
+QLabel {
+    background: transparent;
+    color: {{ colors.on_surface.dark.hex }};
+}
+
+/* Title Bar */
+
+QWidget#titleBar {
+    background-color: transparent;
+}
+
+QLabel#titleLabel {
+    background: transparent;
+    color: {{ colors.on_surface.dark.hex }};
+    font-size: 15px;
+    font-weight: bold;
+}
+
+QPushButton#minimizeButton,
+QPushButton#closeButton {
+    background: transparent;
+    color: {{ colors.outline.dark.hex }};
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+}
+
+QPushButton#minimizeButton:hover,
+QPushButton#closeButton:hover {
+    background-color: {{ colors.surface_container.dark.hex }};
+    color: {{ colors.on_surface.dark.hex }};
+}
+
+QPushButton#closeButton:hover {
+    color: {{ colors.error.dark.hex }};
+}
+
+/* Headings */
+
+QLabel#headingLabel {
+    background: transparent;
+    color: {{ colors.on_surface.dark.hex }};
+    font-size: 22px;
+    font-weight: bold;
+}
+
+QLabel#animLabel {
+    background: transparent;
+    color: {{ colors.primary.dark.hex }};
+}
+
+QLabel#statusLabel {
+    color: {{ colors.primary.dark.hex }};
+    font-size: 14px;
+    font-weight: bold;
+}
+
+/* Country Selector */
+
+QComboBox {
+    combobox-popup: 0;
+    background-color: {{ colors.surface_container.dark.hex }};
+    color: {{ colors.on_surface.dark.hex }};
+    border: 1px solid {{ colors.surface_container_high.dark.hex }};
+    border-radius: 5px;
+    padding: 6px 10px;
+}
+
+QComboBox:hover {
+    border-color: {{ colors.outline.dark.hex }};
+}
+
+QComboBox:focus {
+    border-color: {{ colors.primary.dark.hex }};
+}
+
+QComboBox::drop-down {
+    width: 28px;
+    border: none;
+    border-left: 1px solid {{ colors.surface_container_high.dark.hex }};
+}
+
+QListView {
+    background-color: {{ colors.surface_container_low.dark.hex }};
+    color: {{ colors.on_surface.dark.hex }};
+    border: 1px solid {{ colors.surface_container_high.dark.hex }};
+    outline: none;
+}
+
+QListView::item {
+    background-color: {{ colors.surface_container_low.dark.hex }};
+    color: {{ colors.on_surface.dark.hex }};
+    padding: 6px 8px;
+}
+
+QListView::item:hover {
+    background-color: {{ colors.surface_container.dark.hex }};
+}
+
+QListView::item:selected {
+    background-color: {{ colors.surface_container_high.dark.hex }};
+    color: {{ colors.on_surface.dark.hex }};
+}
+
+/* Server Table */
+
+QTableCornerButton::section {
+    background-color: {{ colors.surface_container_low.dark.hex }};
+    border: none;
+}
+
+QTableWidget#serverTable {
+    background-color: {{ colors.surface.dark.hex }};
+    alternate-background-color: {{ colors.surface_container_low.dark.hex }};
+    color: {{ colors.on_surface.dark.hex }};
+    border: 1px solid {{ colors.surface_container_high.dark.hex }};
+    border-radius: 6px;
+    gridline-color: {{ colors.surface_container_high.dark.hex }};
+    selection-background-color: {{ colors.surface_container_high.dark.hex }};
+    selection-color: {{ colors.on_surface.dark.hex }};
+    outline: none;
+}
+
+QTableWidget#serverTable::item {
+    background-color: transparent;
+    color: {{ colors.on_surface.dark.hex }};
+    padding: 8px;
+    border: none;
+}
+
+QTableWidget#serverTable::item:hover {
+    background-color: {{ colors.surface_container.dark.hex }};
+}
+
+QTableWidget#serverTable::item:selected {
+    background-color: {{ colors.primary.dark.hex }};
+    color: {{ colors.on_primary.dark.hex }};
+    font-weight: bold;
+}
+
+QHeaderView {
+    background-color: {{ colors.surface.dark.hex }};
+}
+
+QHeaderView::section {
+    background-color: {{ colors.surface_container.dark.hex }};
+    color: {{ colors.on_surface.dark.hex }};
+    padding: 8px;
+    border: none;
+    border-bottom: 1px solid {{ colors.surface_container_high.dark.hex }};
+    font-weight: bold;
+}
+
+/* Buttons */
+
+QPushButton {
+    background-color: {{ colors.surface_container.dark.hex }};
+    color: {{ colors.on_surface.dark.hex }};
+    border: 1px solid {{ colors.surface_container_high.dark.hex }};
+    border-radius: 6px;
+    padding: 9px 17px;
+    font-weight: bold;
+}
+
+QPushButton:hover {
+    background-color: {{ colors.surface_container_high.dark.hex }};
+    border-color: {{ colors.primary.dark.hex }};
+}
+
+QPushButton:pressed {
+    background-color: {{ colors.surface_container_low.dark.hex }};
+}
+
+QPushButton:disabled {
+    background-color: {{ colors.surface_container_low.dark.hex }};
+    color: {{ colors.outline.dark.hex }};
+    border-color: {{ colors.surface_container_high.dark.hex }};
+}
+
+QPushButton#refreshButton,
+QPushButton#dashboardCopyDiagnosticsButton,
+QPushButton#dashboardLogsButton,
+QPushButton#errorLogsButton,
+QPushButton#logsCopyButton,
+QPushButton#logsBackButton {
+    background-color: {{ colors.surface_container.dark.hex }};
+    color: {{ colors.on_surface.dark.hex }};
+    border-color: {{ colors.surface_container_high.dark.hex }};
+}
+
+QPushButton#refreshButton,
+QPushButton#dashboardCopyDiagnosticsButton,
+QPushButton#dashboardLogsButton,
+QPushButton#errorLogsButton,
+QPushButton#logsCopyButton,
+QPushButton#logsBackButton:hover {
+    color: {{ colors.primary.dark.hex }};
+}
+
+QPushButton#connectButton {
+    background-color: {{ colors.primary.dark.hex }};
+    color: {{ colors.on_primary.dark.hex }};
+    border-color: {{ colors.primary.dark.hex }};
+}
+
+QPushButton#connectButton:hover {
+    background-color: {{ colors.primary.dark.hex }};
+}
+
+QPushButton#disconnectButton {
+    background-color: {{ colors.surface_container.dark.hex }};
+    color: {{ colors.error.dark.hex }};
+    border-color: {{ colors.surface_container_high.dark.hex }};
+}
+
+QPushButton#disconnectButton:hover {
+    background-color: {{ colors.surface_container.dark.hex }};
+    border-color: {{ colors.error.dark.hex }};
+}
+
+QPushButton#autoConnectButton {
+    background-color: {{ colors.surface_container.dark.hex }};
+    color: {{ colors.on_surface.dark.hex }};
+    border-color: {{ colors.surface_container_high.dark.hex }};
+}
+
+QPushButton#autoConnectButton:hover {
+    color: {{ colors.tertiary.dark.hex }};
+    border-color: {{ colors.tertiary.dark.hex }};
+}
+
+QPushButton#cancelButton {
+    background-color: {{ colors.surface_container.dark.hex }};
+    color: {{ colors.error.dark.hex }};
+    border: 1px solid {{ colors.surface_container_high.dark.hex }};
+    border-radius: 16px;
+}
+
+QPushButton#cancelButton:hover {
+    border-color: {{ colors.error.dark.hex }};
+}
+
+/* Scrollbars */
+
+QScrollBar:vertical {
+    background-color: {{ colors.surface.dark.hex }};
+    width: 9px;
+    margin: 2px;
+}
+
+QScrollBar::handle:vertical {
+    background-color: {{ colors.surface_container.dark.hex }};
+    min-height: 28px;
+    border-radius: 4px;
+}
+
+QScrollBar::handle:vertical:hover {
+    background-color: {{ colors.surface_container_high.dark.hex }};
+}
+
+QScrollBar::add-line:vertical,
+QScrollBar::sub-line:vertical {
+    height: 0px;
+}
+
+QScrollBar::add-page:vertical,
+QScrollBar::sub-page:vertical {
+    background: none;
+}
+
+/* Tooltips */
+
+QToolTip {
+    background-color: {{ colors.surface_container.dark.hex }};
+    color: {{ colors.on_surface.dark.hex }};
+    border: 1px solid {{ colors.surface_container_high.dark.hex }};
+    border-radius: 4px;
+    padding: 6px;
+}
+
+/* Connected Dashboard */
+
+QFrame#dashboardCard {
+    background-color: rgba(128, 128, 128, 0.08);
+    border: 1px solid {{ colors.on_surface_variant.dark.hex }};
+    border-radius: 8px;
+}
+
+QLabel#dashboardStatus {
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+QLabel#dashboardCountry {
+    font-size: 25px;
+    font-weight: bold;
+}
+
+QLabel#dashboardHostname {
+    font-size: 11px;
+    color: {{ colors.on_surface_variant.dark.hex }};
+}
+
+QLabel#dashboardDurationHeading,
+QLabel#dashboardPingHeading,
+QLabel#dashboardIpHeading,
+QLabel#dashboardSpeedHeading,
+QLabel#dashboardUsersHeading,
+QLabel#dashboardScoreHeading {
+    font-size: 9px;
+    font-weight: bold;
+    color: {{ colors.on_surface_variant.dark.hex }};
+}
+
+QLabel#dashboardDurationValue,
+QLabel#dashboardPingValue,
+QLabel#dashboardIpValue,
+QLabel#dashboardSpeedValue,
+QLabel#dashboardUsersValue,
+QLabel#dashboardScoreValue {
+    font-size: 16px;
+    font-weight: bold;
+}
+
+QLabel#dashboardFooter,
+QLabel#logsStatusLabel {
+    font-size: 10px;
+    color: {{ colors.on_surface_variant.dark.hex }};
+}
+
+/* Log Viewer */
+
+/* Theme Overrides */
+QFrame#dashboardHero {
+    color: {{ colors.primary.dark.hex }};
+}
+
+QPushButton#refreshButton,
+QPushButton#dashboardCopyDiagnosticsButton,
+QPushButton#dashboardLogsButton,
+QPushButton#errorLogsButton,
+QPushButton#logsCopyButton,
+QPushButton#logsBackButton {
+    background-color: {{ colors.surface_container.dark.hex }};
+    color: {{ colors.on_surface.dark.hex }};
+    border: 1px solid {{ colors.primary.dark.hex }};
+}
+
+QPushButton#refreshButton:hover,
+QPushButton#dashboardCopyDiagnosticsButton:hover,
+QPushButton#dashboardLogsButton:hover,
+QPushButton#errorLogsButton:hover,
+QPushButton#logsCopyButton:hover,
+QPushButton#logsBackButton:hover {
+    background-color: {{ colors.surface_container_high.dark.hex }};
+    border-color: {{ colors.primary.dark.hex }};
+}
+
+QPlainTextEdit#logsOutput {
+    background-color: {{ colors.surface_container_low.dark.hex }};
+    color: {{ colors.on_surface.dark.hex }};
+    border: 1px solid {{ colors.primary.dark.hex }};
+    border-radius: 8px;
+    padding: 8px;
+    selection-background-color: {{ colors.primary.dark.hex }};
+    selection-color: {{ colors.on_surface.dark.hex }};
+    font-family: monospace;
+}

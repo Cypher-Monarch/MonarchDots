@@ -1,0 +1,426 @@
+{
+  "$schema": "https://zed.dev/schema/themes/v0.2.0.json",
+  "name": "Dynamic",
+  "author": "Matugen",
+  "themes": [
+    {
+      "name": "dynamic",
+      "appearance": "dark",
+      "style": {
+        "border": "{{ colors.outline_variant.dark.hex_alpha }}",
+        "border.variant": "{{ colors.surface_container_high.dark.hex_alpha }}",
+        "border.focused": "{{ colors.primary.dark.hex_alpha }}",
+        "border.selected": "{{ colors.primary_container.dark.hex_alpha }}",
+        "border.transparent": "#00000000",
+        "border.disabled": "{{ colors.outline_variant.dark.hex_alpha }}",
+        "elevated_surface.background": "{{ colors.surface_container.dark.hex_alpha }}",
+        "surface.background": "{{ colors.surface.dark.hex_alpha }}",
+        "background": "{{ colors.surface_container_low.dark.hex_alpha }}",
+        "element.background": "{{ colors.surface_container.dark.hex_alpha }}",
+        "element.hover": "{{ colors.surface_container_high.dark.hex_alpha }}",
+        "element.active": "{{ colors.surface_container_highest.dark.hex_alpha }}",
+        "element.selected": "{{ colors.surface_container_highest.dark.hex_alpha }}",
+        "element.disabled": "{{ colors.surface_container.dark.hex_alpha }}",
+        "drop_target.background": "{{ colors.primary.dark.hex_alpha | set_alpha: 0.5 }}",
+        "ghost_element.background": "#00000000",
+        "ghost_element.hover": "{{ colors.surface_container_high.dark.hex_alpha }}",
+        "ghost_element.active": "{{ colors.surface_container_highest.dark.hex_alpha }}",
+        "ghost_element.selected": "{{ colors.surface_container_highest.dark.hex_alpha }}",
+        "ghost_element.disabled": "{{ colors.surface_container.dark.hex_alpha }}",
+        "text": "{{ colors.on_surface.dark.hex_alpha }}",
+        "text.muted": "{{ colors.on_surface_variant.dark.hex_alpha }}",
+        "text.placeholder": "{{ colors.outline.dark.hex_alpha }}",
+        "text.disabled": "{{ colors.outline.dark.hex_alpha }}",
+        "text.accent": "{{ colors.primary.dark.hex_alpha }}",
+        "icon": "{{ colors.on_surface.dark.hex_alpha }}",
+        "icon.muted": "{{ colors.on_surface_variant.dark.hex_alpha }}",
+        "icon.disabled": "{{ colors.outline.dark.hex_alpha }}",
+        "icon.placeholder": "{{ colors.on_surface_variant.dark.hex_alpha }}",
+        "icon.accent": "{{ colors.primary.dark.hex_alpha }}",
+        "status_bar.background": "{{ colors.surface_container_low.dark.hex_alpha }}",
+        "title_bar.background": "{{ colors.surface_container_low.dark.hex_alpha }}",
+        "title_bar.inactive_background": "{{ colors.surface.dark.hex_alpha }}",
+        "toolbar.background": "{{ colors.surface_dim.dark.hex_alpha }}",
+        "tab_bar.background": "{{ colors.surface.dark.hex_alpha }}",
+        "tab.inactive_background": "{{ colors.surface.dark.hex_alpha }}",
+        "tab.active_background": "{{ colors.surface_dim.dark.hex_alpha }}",
+        "search.match_background": "{{ colors.primary.dark.hex_alpha | set_alpha: 0.4 }}",
+        "search.active_match_background": "{{ colors.tertiary.dark.hex_alpha | set_alpha: 0.4 }}",
+        "panel.background": "{{ colors.surface.dark.hex_alpha }}",
+        "panel.focused_border": null,
+        "pane.focused_border": null,
+        "scrollbar.thumb.background": "{{ colors.outline.dark.hex_alpha | set_alpha: 0.3 }}",
+        "scrollbar.thumb.hover_background": "{{ colors.surface_container_high.dark.hex_alpha }}",
+        "scrollbar.thumb.border": "{{ colors.surface_container_high.dark.hex_alpha }}",
+        "scrollbar.track.background": "#00000000",
+        "scrollbar.track.border": "{{ colors.surface_container.dark.hex_alpha }}",
+        "editor.foreground": "{{ colors.on_surface.dark.hex_alpha }}",
+        "editor.background": "{{ colors.surface_dim.dark.hex_alpha }}",
+        "editor.gutter.background": "{{ colors.surface_dim.dark.hex_alpha }}",
+        "editor.subheader.background": "{{ colors.surface.dark.hex_alpha }}",
+        "editor.active_line.background": "{{ colors.surface_container.dark.hex_alpha | set_alpha: 0.75 }}",
+        "editor.highlighted_line.background": "{{ colors.surface_container.dark.hex_alpha }}",
+        "editor.line_number": "{{ colors.outline.dark.hex_alpha }}",
+        "editor.active_line_number": "{{ colors.on_surface.dark.hex_alpha }}",
+        "editor.hover_line_number": "{{ colors.on_surface_variant.dark.hex_alpha }}",
+        "editor.invisible": "{{ colors.outline.dark.hex_alpha }}",
+        "editor.wrap_guide": "{{ colors.outline.dark.hex_alpha | set_alpha: 0.05 }}",
+        "editor.active_wrap_guide": "{{ colors.outline.dark.hex_alpha | set_alpha: 0.1 }}",
+        "editor.document_highlight.read_background": "{{ colors.primary.dark.hex_alpha | set_alpha: 0.1 }}",
+        "editor.document_highlight.write_background": "{{ colors.secondary.dark.hex_alpha | set_alpha: 0.4 }}",
+        "terminal.background": "{{ colors.surface_dim.dark.hex_alpha }}",
+        "terminal.foreground": "{{ colors.on_surface.dark.hex_alpha }}",
+        "terminal.bright_foreground": "{{ colors.on_surface.dark.hex_alpha }}",
+        "terminal.dim_foreground": "{{ colors.outline.dark.hex_alpha }}",
+        "terminal.ansi.black": "{{ colors.surface_dim.dark.hex_alpha }}",
+        "terminal.ansi.bright_black": "{{ colors.outline.dark.hex_alpha }}",
+        "terminal.ansi.dim_black": "{{ colors.surface_container_low.dark.hex_alpha }}",
+        "terminal.ansi.red": "{{ colors.error.dark.hex_alpha }}",
+        "terminal.ansi.bright_red": "{{ colors.error.dark.hex_alpha }}",
+        "terminal.ansi.dim_red": "{{ colors.error_container.dark.hex_alpha }}",
+        "terminal.ansi.green": "{{ colors.secondary.dark.hex_alpha }}",
+        "terminal.ansi.bright_green": "{{ colors.secondary.dark.hex_alpha }}",
+        "terminal.ansi.dim_green": "{{ colors.secondary_container.dark.hex_alpha }}",
+        "terminal.ansi.yellow": "{{ colors.tertiary.dark.hex_alpha }}",
+        "terminal.ansi.bright_yellow": "{{ colors.tertiary.dark.hex_alpha }}",
+        "terminal.ansi.dim_yellow": "{{ colors.tertiary_container.dark.hex_alpha }}",
+        "terminal.ansi.blue": "{{ colors.primary.dark.hex_alpha }}",
+        "terminal.ansi.bright_blue": "{{ colors.primary.dark.hex_alpha }}",
+        "terminal.ansi.dim_blue": "{{ colors.primary_container.dark.hex_alpha }}",
+        "terminal.ansi.magenta": "{{ colors.tertiary.dark.hex_alpha }}",
+        "terminal.ansi.bright_magenta": "{{ colors.tertiary.dark.hex_alpha }}",
+        "terminal.ansi.dim_magenta": "{{ colors.tertiary_container.dark.hex_alpha }}",
+        "terminal.ansi.cyan": "{{ colors.secondary.dark.hex_alpha }}",
+        "terminal.ansi.bright_cyan": "{{ colors.secondary.dark.hex_alpha }}",
+        "terminal.ansi.dim_cyan": "{{ colors.secondary_container.dark.hex_alpha }}",
+        "terminal.ansi.white": "{{ colors.on_surface_variant.dark.hex_alpha }}",
+        "terminal.ansi.bright_white": "{{ colors.on_surface.dark.hex_alpha }}",
+        "terminal.ansi.dim_white": "{{ colors.outline.dark.hex_alpha }}",
+        "link_text.hover": "{{ colors.primary.dark.hex_alpha }}",
+        "version_control.added": "{{ colors.secondary.dark.hex_alpha }}",
+        "version_control.modified": "{{ colors.tertiary.dark.hex_alpha }}",
+        "version_control.word_added": "{{ colors.secondary.dark.hex_alpha | set_alpha: 0.35 }}",
+        "version_control.word_deleted": "{{ colors.error.dark.hex_alpha | set_alpha: 0.45 }}",
+        "version_control.deleted": "{{ colors.error.dark.hex_alpha }}",
+        "version_control.conflict_marker.ours": "{{ colors.secondary.dark.hex_alpha | set_alpha: 0.1 }}",
+        "version_control.conflict_marker.theirs": "{{ colors.primary.dark.hex_alpha | set_alpha: 0.1 }}",
+        "conflict": "{{ colors.tertiary.dark.hex_alpha }}",
+        "conflict.background": "{{ colors.tertiary.dark.hex_alpha | set_alpha: 0.1 }}",
+        "conflict.border": "{{ colors.tertiary_container.dark.hex_alpha }}",
+        "created": "{{ colors.secondary.dark.hex_alpha }}",
+        "created.background": "{{ colors.secondary.dark.hex_alpha | set_alpha: 0.1 }}",
+        "created.border": "{{ colors.secondary_container.dark.hex_alpha }}",
+        "deleted": "{{ colors.error.dark.hex_alpha }}",
+        "deleted.background": "{{ colors.error.dark.hex_alpha | set_alpha: 0.1 }}",
+        "deleted.border": "{{ colors.error_container.dark.hex_alpha }}",
+        "error": "{{ colors.error.dark.hex_alpha }}",
+        "error.background": "{{ colors.error.dark.hex_alpha | set_alpha: 0.1 }}",
+        "error.border": "{{ colors.error_container.dark.hex_alpha }}",
+        "hidden": "{{ colors.outline.dark.hex_alpha }}",
+        "hidden.background": "{{ colors.outline.dark.hex_alpha | set_alpha: 0.1 }}",
+        "hidden.border": "{{ colors.outline_variant.dark.hex_alpha }}",
+        "hint": "{{ colors.secondary.dark.hex_alpha }}",
+        "hint.background": "{{ colors.secondary.dark.hex_alpha | set_alpha: 0.1 }}",
+        "hint.border": "{{ colors.secondary_container.dark.hex_alpha }}",
+        "ignored": "{{ colors.outline.dark.hex_alpha }}",
+        "ignored.background": "{{ colors.outline.dark.hex_alpha | set_alpha: 0.1 }}",
+        "ignored.border": "{{ colors.outline_variant.dark.hex_alpha }}",
+        "info": "{{ colors.primary.dark.hex_alpha }}",
+        "info.background": "{{ colors.primary.dark.hex_alpha | set_alpha: 0.1 }}",
+        "info.border": "{{ colors.primary_container.dark.hex_alpha }}",
+        "modified": "{{ colors.tertiary.dark.hex_alpha }}",
+        "modified.background": "{{ colors.tertiary.dark.hex_alpha | set_alpha: 0.1 }}",
+        "modified.border": "{{ colors.tertiary_container.dark.hex_alpha }}",
+        "predictive": "{{ colors.on_surface_variant.dark.hex_alpha }}",
+        "predictive.background": "{{ colors.on_surface_variant.dark.hex_alpha | set_alpha: 0.1 }}",
+        "predictive.border": "{{ colors.outline_variant.dark.hex_alpha }}",
+        "renamed": "{{ colors.primary.dark.hex_alpha }}",
+        "renamed.background": "{{ colors.primary.dark.hex_alpha | set_alpha: 0.1 }}",
+        "renamed.border": "{{ colors.primary_container.dark.hex_alpha }}",
+        "success": "{{ colors.secondary.dark.hex_alpha }}",
+        "success.background": "{{ colors.secondary.dark.hex_alpha | set_alpha: 0.1 }}",
+        "success.border": "{{ colors.secondary_container.dark.hex_alpha }}",
+        "unreachable": "{{ colors.on_surface_variant.dark.hex_alpha }}",
+        "unreachable.background": "{{ colors.on_surface_variant.dark.hex_alpha | set_alpha: 0.1 }}",
+        "unreachable.border": "{{ colors.outline_variant.dark.hex_alpha }}",
+        "warning": "{{ colors.tertiary.dark.hex_alpha }}",
+        "warning.background": "{{ colors.tertiary.dark.hex_alpha | set_alpha: 0.1 }}",
+        "warning.border": "{{ colors.tertiary_container.dark.hex_alpha }}",
+        "players": [
+          {
+            "cursor": "{{ colors.primary.dark.hex_alpha }}",
+            "background": "{{ colors.primary.dark.hex_alpha }}",
+            "selection": "{{ colors.primary.dark.hex_alpha | set_alpha: 0.24 }}"
+          },
+          {
+            "cursor": "{{ colors.error.dark.hex_alpha }}",
+            "background": "{{ colors.error.dark.hex_alpha }}",
+            "selection": "{{ colors.error.dark.hex_alpha | set_alpha: 0.24 }}"
+          },
+          {
+            "cursor": "{{ colors.tertiary.dark.hex_alpha }}",
+            "background": "{{ colors.tertiary.dark.hex_alpha }}",
+            "selection": "{{ colors.tertiary.dark.hex_alpha | set_alpha: 0.24 }}"
+          },
+          {
+            "cursor": "{{ colors.secondary.dark.hex_alpha }}",
+            "background": "{{ colors.secondary.dark.hex_alpha }}",
+            "selection": "{{ colors.secondary.dark.hex_alpha | set_alpha: 0.24 }}"
+          },
+          {
+            "cursor": "{{ colors.secondary_container.dark.hex_alpha }}",
+            "background": "{{ colors.secondary_container.dark.hex_alpha }}",
+            "selection": "{{ colors.secondary_container.dark.hex_alpha | set_alpha: 0.24 }}"
+          },
+          {
+            "cursor": "{{ colors.error_container.dark.hex_alpha }}",
+            "background": "{{ colors.error_container.dark.hex_alpha }}",
+            "selection": "{{ colors.error_container.dark.hex_alpha | set_alpha: 0.24 }}"
+          },
+          {
+            "cursor": "{{ colors.primary_container.dark.hex_alpha }}",
+            "background": "{{ colors.primary_container.dark.hex_alpha }}",
+            "selection": "{{ colors.primary_container.dark.hex_alpha | set_alpha: 0.24 }}"
+          },
+          {
+            "cursor": "{{ colors.tertiary_container.dark.hex_alpha }}",
+            "background": "{{ colors.tertiary_container.dark.hex_alpha }}",
+            "selection": "{{ colors.tertiary_container.dark.hex_alpha | set_alpha: 0.24 }}"
+          }
+        ],
+        "syntax": {
+          "attribute": {
+            "color": "{{ colors.primary.dark.hex_alpha }}",
+            "font_style": null,
+            "font_weight": null
+          },
+          "boolean": {
+            "color": "{{ colors.tertiary.dark.hex_alpha }}",
+            "font_style": null,
+            "font_weight": null
+          },
+          "comment": {
+            "color": "{{ colors.outline.dark.hex_alpha }}",
+            "font_style": null,
+            "font_weight": null
+          },
+          "comment.doc": {
+            "color": "{{ colors.on_surface_variant.dark.hex_alpha }}",
+            "font_style": null,
+            "font_weight": null
+          },
+          "constant": {
+            "color": "{{ colors.tertiary.dark.hex_alpha }}",
+            "font_style": null,
+            "font_weight": null
+          },
+          "constructor": {
+            "color": "{{ colors.primary.dark.hex_alpha }}",
+            "font_style": null,
+            "font_weight": null
+          },
+          "embedded": {
+            "color": "{{ colors.on_surface.dark.hex_alpha }}",
+            "font_style": null,
+            "font_weight": null
+          },
+          "emphasis": {
+            "color": "{{ colors.primary.dark.hex_alpha }}",
+            "font_style": null,
+            "font_weight": null
+          },
+          "emphasis.strong": {
+            "color": "{{ colors.tertiary.dark.hex_alpha }}",
+            "font_style": null,
+            "font_weight": 700
+          },
+          "enum": {
+            "color": "{{ colors.secondary.dark.hex_alpha }}",
+            "font_style": null,
+            "font_weight": null
+          },
+          "function": {
+            "color": "{{ colors.primary.dark.hex_alpha }}",
+            "font_style": null,
+            "font_weight": null
+          },
+          "hint": {
+            "color": "{{ colors.secondary.dark.hex_alpha }}",
+            "font_style": null,
+            "font_weight": null
+          },
+          "keyword": {
+            "color": "{{ colors.tertiary.dark.hex_alpha }}",
+            "font_style": null,
+            "font_weight": null
+          },
+          "label": {
+            "color": "{{ colors.primary.dark.hex_alpha }}",
+            "font_style": null,
+            "font_weight": null
+          },
+          "link_text": {
+            "color": "{{ colors.primary.dark.hex_alpha }}",
+            "font_style": "italic",
+            "font_weight": null
+          },
+          "link_uri": {
+            "color": "{{ colors.secondary.dark.hex_alpha }}",
+            "font_style": null,
+            "font_weight": null
+          },
+          "namespace": {
+            "color": "{{ colors.on_surface.dark.hex_alpha }}",
+            "font_style": null,
+            "font_weight": null
+          },
+          "number": {
+            "color": "{{ colors.tertiary.dark.hex_alpha }}",
+            "font_style": null,
+            "font_weight": null
+          },
+          "operator": {
+            "color": "{{ colors.secondary.dark.hex_alpha }}",
+            "font_style": null,
+            "font_weight": null
+          },
+          "predictive": {
+            "color": "{{ colors.outline.dark.hex_alpha }}",
+            "font_style": "italic",
+            "font_weight": null
+          },
+          "preproc": {
+            "color": "{{ colors.tertiary.dark.hex_alpha }}",
+            "font_style": null,
+            "font_weight": null
+          },
+          "primary": {
+            "color": "{{ colors.on_surface.dark.hex_alpha }}",
+            "font_style": null,
+            "font_weight": null
+          },
+          "property": {
+            "color": "{{ colors.error.dark.hex_alpha }}",
+            "font_style": null,
+            "font_weight": null
+          },
+          "punctuation": {
+            "color": "{{ colors.on_surface_variant.dark.hex_alpha }}",
+            "font_style": null,
+            "font_weight": null
+          },
+          "punctuation.bracket": {
+            "color": "{{ colors.on_surface_variant.dark.hex_alpha }}",
+            "font_style": null,
+            "font_weight": null
+          },
+          "punctuation.delimiter": {
+            "color": "{{ colors.on_surface_variant.dark.hex_alpha }}",
+            "font_style": null,
+            "font_weight": null
+          },
+          "punctuation.list_marker": {
+            "color": "{{ colors.error.dark.hex_alpha }}",
+            "font_style": null,
+            "font_weight": null
+          },
+          "punctuation.markup": {
+            "color": "{{ colors.error.dark.hex_alpha }}",
+            "font_style": null,
+            "font_weight": null
+          },
+          "punctuation.special": {
+            "color": "{{ colors.error.dark.hex_alpha }}",
+            "font_style": null,
+            "font_weight": null
+          },
+          "selector": {
+            "color": "{{ colors.tertiary.dark.hex_alpha }}",
+            "font_style": null,
+            "font_weight": null
+          },
+          "selector.pseudo": {
+            "color": "{{ colors.primary.dark.hex_alpha }}",
+            "font_style": null,
+            "font_weight": null
+          },
+          "string": {
+            "color": "{{ colors.secondary.dark.hex_alpha }}",
+            "font_style": null,
+            "font_weight": null
+          },
+          "string.escape": {
+            "color": "{{ colors.outline.dark.hex_alpha }}",
+            "font_style": null,
+            "font_weight": null
+          },
+          "string.regex": {
+            "color": "{{ colors.tertiary.dark.hex_alpha }}",
+            "font_style": null,
+            "font_weight": null
+          },
+          "string.special": {
+            "color": "{{ colors.tertiary.dark.hex_alpha }}",
+            "font_style": null,
+            "font_weight": null
+          },
+          "string.special.symbol": {
+            "color": "{{ colors.tertiary.dark.hex_alpha }}",
+            "font_style": null,
+            "font_weight": null
+          },
+          "tag": {
+            "color": "{{ colors.primary.dark.hex_alpha }}",
+            "font_style": null,
+            "font_weight": null
+          },
+          "text.literal": {
+            "color": "{{ colors.secondary.dark.hex_alpha }}",
+            "font_style": null,
+            "font_weight": null
+          },
+          "title": {
+            "color": "{{ colors.error.dark.hex_alpha }}",
+            "font_style": null,
+            "font_weight": 400
+          },
+          "type": {
+            "color": "{{ colors.secondary.dark.hex_alpha }}",
+            "font_style": null,
+            "font_weight": null
+          },
+          "variable": {
+            "color": "{{ colors.on_surface.dark.hex_alpha }}",
+            "font_style": null,
+            "font_weight": null
+          },
+          "variable.parameter": {
+            "color": "{{ colors.error.dark.hex_alpha }}",
+            "font_style": null,
+            "font_weight": null
+          },
+          "variable.special": {
+            "color": "{{ colors.tertiary.dark.hex_alpha }}",
+            "font_style": null,
+            "font_weight": null
+          },
+          "variant": {
+            "color": "{{ colors.primary.dark.hex_alpha }}",
+            "font_style": null,
+            "font_weight": null
+          },
+          "diff.plus": {
+            "color": "{{ colors.secondary.dark.hex_alpha }}",
+            "font_style": null,
+            "font_weight": null
+          },
+          "diff.minus": {
+            "color": "{{ colors.error.dark.hex_alpha }}",
+            "font_style": null,
+            "font_weight": null
+          }
+        }
+      }
+    }
+  ]
+}

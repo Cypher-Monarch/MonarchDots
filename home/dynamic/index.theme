@@ -1,0 +1,12 @@
+Type=X-GNOME-Metatheme
+[Desktop Entry]
+Name=dynamic
+Comment=Matugen dynamic recolour based on Gruvbox-Dark-Soft
+Encoding=UTF-8
+
+[X-GNOME-Metatheme]
+GtkTheme=dynamic
+MetacityTheme=dynamic
+IconTheme=Tela-circle-Dark
+CursorTheme=Gruvbox-cursors
+ButtonLayout=close,minimize,maximize:menu

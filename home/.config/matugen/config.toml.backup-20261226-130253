@@ -1,0 +1,143 @@
+# Matugen configuration
+# Wallpaper management is handled by wallpaper.sh, not Matugen.
+
+[config.wallpaper]
+command = "true"
+set = false
+
+# ─────────────────────────────────────────────
+# Waybar
+# ─────────────────────────────────────────────
+
+[templates.waybar]
+input_path = "~/.config/matugen/templates/waybar.css"
+output_path = "~/.config/waybar/dynamic/style.css"
+
+# ─────────────────────────────────────────────
+# Rofi
+# ─────────────────────────────────────────────
+
+[templates.rofi]
+input_path = "~/.config/matugen/templates/rofi-colors.rasi"
+output_path = "~/.config/rofi/colors.rasi"
+
+# ─────────────────────────────────────────────
+# Eww
+# ─────────────────────────────────────────────
+
+[templates.eww]
+input_path = "~/.config/matugen/templates/eww.scss"
+output_path = "~/.config/eww/eww.scss"
+post_hook = "eww reload >/dev/null 2>&1 || true"
+
+# ─────────────────────────────────────────────
+# Fuzzel
+# ─────────────────────────────────────────────
+
+[templates.fuzzel]
+input_path = "~/.config/matugen/templates/fuzzel.ini"
+output_path = "~/.config/fuzzel/fuzzel.ini"
+
+# ─────────────────────────────────────────────
+# Kitty
+# ─────────────────────────────────────────────
+
+[templates.kitty]
+input_path = "~/.config/matugen/templates/kitty-colors.conf"
+output_path = "~/.config/kitty/matugen-colors.conf"
+post_hook = "pkill -USR1 -x kitty >/dev/null 2>&1 || true"
+
+# ─────────────────────────────────────────────
+# Cava
+# ─────────────────────────────────────────────
+
+[templates.cava]
+input_path = "~/.config/matugen/templates/cava-dynamic"
+output_path = "~/.config/cava/themes/dynamic"
+post_hook = "pkill -USR1 cava >/dev/null 2>&1 || true"
+
+# ─────────────────────────────────────────────
+# Hyprland
+# ─────────────────────────────────────────────
+
+[templates.hyprland_windows]
+input_path = "~/.config/matugen/templates/hyprland-windows.lua"
+output_path = "~/.config/hypr/conf/windows/default.lua"
+post_hook = "hyprctl reload >/dev/null 2>&1 || true"
+
+# ─────────────────────────────────────────────
+# Hyprlock
+# ─────────────────────────────────────────────
+
+[templates.hyprlock]
+input_path = "~/.config/matugen/templates/hyprlock.conf"
+output_path = "~/.config/hypr/hyprlock.conf"
+
+# ─────────────────────────────────────────────
+# SwayNC
+# ─────────────────────────────────────────────
+
+[templates.swaync]
+input_path = "~/.config/matugen/templates/swaync-style.css"
+output_path = "~/.config/swaync/style.css"
+post_hook = "swaync-client -rs >/dev/null 2>&1 || true"
+
+# ─────────────────────────────────────────────
+# wlogout
+# ─────────────────────────────────────────────
+
+[templates.wlogout]
+input_path = "~/.config/matugen/templates/wlogout-style.css"
+output_path = "~/.config/wlogout/style.css"
+
+# ─────────────────────────────────────────────
+# nwg-dock-hyprland
+# ─────────────────────────────────────────────
+
+[templates.nwg_dock]
+input_path = "~/.config/matugen/templates/nwg-dock-style.css"
+output_path = "~/.config/nwg-dock-hyprland/style.css"
+
+# ─────────────────────────────────────────────
+# dircolors
+# ─────────────────────────────────────────────
+
+[templates.dircolors]
+input_path = "~/.config/matugen/templates/dircolors"
+output_path = "~/.dircolors"
+
+# ─────────────────────────────────────────────
+# dircolors
+# ─────────────────────────────────────────────
+
+[templates.qt]
+input_path = "~/.config/matugen/templates/qt-colors"
+output_path = "~/.local/share/color-schemes/dynamic.colors"
+
+
+
+# BEGIN dynamic-gtk-theme (managed by dynamic-gtk-theme)
+[templates.dynamic_gtk3]
+input_path = "~/.config/matugen/templates/dynamic/gtk3.css"
+output_path = "~/.local/share/themes/dynamic/gtk-3.0/gtk.css"
+
+[templates.dynamic_gtk3_dark]
+input_path = "~/.config/matugen/templates/dynamic/gtk3.css"
+output_path = "~/.local/share/themes/dynamic/gtk-3.0/gtk-dark.css"
+
+[templates.dynamic_gtk4]
+input_path = "~/.config/matugen/templates/dynamic/gtk4.css"
+output_path = "~/.local/share/themes/dynamic/gtk-4.0/gtk.css"
+
+[templates.dynamic_gtk4_dark]
+input_path = "~/.config/matugen/templates/dynamic/gtk4.css"
+output_path = "~/.local/share/themes/dynamic/gtk-4.0/gtk-dark.css"
+# END dynamic-gtk-theme
+
+# Zed dynamic theme
+# Add this block to ~/.config/matugen/config.toml.
+# The installer appends it automatically if it is not already present.
+
+[templates.zed_dynamic]
+input_path = "~/.config/matugen/templates/zed-dynamic.json"
+output_path = "~/.config/zed/themes/dynamic.json"

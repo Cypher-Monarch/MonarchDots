@@ -1,0 +1,63 @@
+# Matugen-generated btop theme
+# Generated from the active wallpaper's Material You dark palette.
+# Keep main_bg empty so btop uses the terminal background.
+
+theme[main_bg]=""
+theme[main_fg]="{{ colors.on_surface.dark.hex }}"
+theme[title]="{{ colors.primary.dark.hex }}"
+theme[hi_fg]="{{ colors.primary.dark.hex }}"
+theme[selected_bg]="{{ colors.primary_container.dark.hex }}"
+theme[selected_fg]="{{ colors.on_primary_container.dark.hex }}"
+theme[inactive_fg]="{{ colors.outline.dark.hex }}"
+theme[graph_text]="{{ colors.on_surface_variant.dark.hex }}"
+theme[meter_bg]="{{ colors.surface_container_highest.dark.hex }}"
+theme[proc_misc]="{{ colors.secondary.dark.hex }}"
+
+theme[cpu_box]="{{ colors.primary.dark.hex }}"
+theme[mem_box]="{{ colors.secondary.dark.hex }}"
+theme[net_box]="{{ colors.tertiary.dark.hex }}"
+theme[proc_box]="{{ colors.primary_container.dark.hex }}"
+theme[div_line]="{{ colors.outline_variant.dark.hex }}"
+
+# Temperature: cool -> warm -> critical
+theme[temp_start]="{{ colors.tertiary.dark.hex }}"
+theme[temp_mid]="{{ colors.secondary.dark.hex }}"
+theme[temp_end]="{{ colors.error.dark.hex }}"
+
+# CPU utilization
+theme[cpu_start]="{{ colors.tertiary.dark.hex }}"
+theme[cpu_mid]="{{ colors.secondary.dark.hex }}"
+theme[cpu_end]="{{ colors.error.dark.hex }}"
+
+# Free memory/disk capacity: low -> medium -> high
+theme[free_start]="{{ colors.error.dark.hex }}"
+theme[free_mid]="{{ colors.secondary.dark.hex }}"
+theme[free_end]="{{ colors.tertiary.dark.hex }}"
+
+# Cached memory/disk
+theme[cached_start]="{{ colors.secondary_container.dark.hex }}"
+theme[cached_mid]="{{ colors.secondary.dark.hex }}"
+theme[cached_end]="{{ colors.primary.dark.hex }}"
+
+# Available memory/disk
+theme[available_start]="{{ colors.error.dark.hex }}"
+theme[available_mid]="{{ colors.secondary.dark.hex }}"
+theme[available_end]="{{ colors.tertiary.dark.hex }}"
+
+# Used memory/disk
+theme[used_start]="{{ colors.tertiary.dark.hex }}"
+theme[used_mid]="{{ colors.secondary.dark.hex }}"
+theme[used_end]="{{ colors.error.dark.hex }}"
+
+# Network throughput
+theme[download_start]="{{ colors.tertiary.dark.hex }}"
+theme[download_mid]="{{ colors.secondary.dark.hex }}"
+theme[download_end]="{{ colors.primary.dark.hex }}"
+theme[upload_start]="{{ colors.primary.dark.hex }}"
+theme[upload_mid]="{{ colors.secondary.dark.hex }}"
+theme[upload_end]="{{ colors.tertiary.dark.hex }}"
+
+# Per-process CPU/memory gradient
+theme[process_start]="{{ colors.tertiary.dark.hex }}"
+theme[process_mid]="{{ colors.secondary.dark.hex }}"
+theme[process_end]="{{ colors.primary.dark.hex }}"

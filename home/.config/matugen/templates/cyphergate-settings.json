@@ -1,0 +1,73 @@
+{
+  "config_version": 1,
+  "theme": {
+    "mode": "custom",
+    "name": null,
+    "path": "/home/rishabh/.config/cyphergate/themes/dynamic.qss"
+  },
+  "icons": {
+    "size": {
+      "cancel": 20,
+      "refresh": 20,
+      "connect": 20,
+      "disconnect": 20,
+      "auto_connect": 20,
+      "show": 20,
+      "exit": 20,
+      "tray": {
+        "cancel": 20,
+        "connect": 20,
+        "disconnect": 20,
+        "show": 20,
+        "exit": 20,
+        "auto_connect": 20
+      }
+    },
+    "color": {
+      "cancel": "{{ colors.error.dark.hex }}",
+      "refresh": "{{ colors.primary.dark.hex }}",
+      "connect": "{{ colors.on_primary.dark.hex }}",
+      "disconnect": "{{ colors.error.dark.hex }}",
+      "auto_connect": "{{ colors.tertiary.dark.hex }}",
+      "show": "{{ colors.primary.dark.hex }}",
+      "exit": "{{ colors.error.dark.hex }}",
+      "tray": {
+        "cancel": "{{ colors.error.dark.hex }}",
+        "connect": "{{ colors.primary.dark.hex }}",
+        "disconnect": "{{ colors.error.dark.hex }}",
+        "show": "{{ colors.primary.dark.hex }}",
+        "exit": "{{ colors.error.dark.hex }}",
+        "auto_connect": "{{ colors.tertiary.dark.hex }}"
+      }
+    }
+  },
+  "widgets": {
+    "spinner": {
+      "size": 40,
+      "color": "{{ colors.primary.dark.hex }}",
+      "thickness": 3,
+      "fps": 60,
+      "rotation_speed": 360
+    },
+    "table": {
+      "columns": [
+        "country",
+        "ping",
+        "speed",
+        "users"
+      ],
+      "sort_by": "ping",
+      "sort_order": "ascending"
+    }
+  },
+  "application": {
+    "minimize_to_tray": false,
+    "notifications": false,
+    "status_update_interval": 500,
+    "use_custom_fonts": false
+  },
+  "vpn": {
+    "connection_timeout": 30,
+    "default_country": null
+  }
+}
