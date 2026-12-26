@@ -113,7 +113,7 @@ function build_menu() {
 create_eye_dropper_svg
 create_trash_svg
 HISTORY_LEN=$(wc -l <"$HISTORY_FILE")
-selection=$(build_menu | fuzzel --dmenu --prompt="󰏘 " --lines=$((HISTORY_LEN + 2)) --width=18 --font="JetBrainsMono:size=10" --anchor='top-right')
+selection=$(build_menu | fuzzel --dmenu --prompt="󰏘 " --lines=$((HISTORY_LEN + 2)) --width=18 --font="JetBrainsMono:size=10" --anchor='top-left')
 [[ -z "$selection" ]] && exit 0
 
 if [[ "$selection" == "Pick a color"* ]]; then

@@ -1,7 +1,7 @@
 window {
-  background: rgba(25, 18, 12, 0.5); /* Gruvbox dark */
+  background: rgba(26, 17, 16, 0.5); /* Gruvbox dark */
   border-radius: 14px;
-  border: 2px solid rgba(255, 183, 123, 0.35); /* Gruvbox yellow border */
+  border: 2px solid rgba(255, 180, 171, 0.35); /* Gruvbox yellow border */
 }
 
 #box {
@@ -11,21 +11,21 @@ window {
 }
 
 #active {
-  border-bottom: 2px solid rgba(255, 183, 123, 0.8); /* underline active icon */
+  border-bottom: 2px solid rgba(255, 180, 171, 0.8); /* underline active icon */
 }
 
 button, image {
   all: unset; /* strip GTK styling */
-  color: #ffb77b; /* Gruvbox yellow */
+  color: #ffb4ab; /* Gruvbox yellow */
 }
 
 button {
-  color: #ffb77b;
+  color: #ffb4ab;
   margin: 0 4px;
 }
 
 button:hover {
-  color: #c4cb97; /* Gruvbox orange on hover */
+  color: #e0c38c; /* Gruvbox orange on hover */
 }
 
 button:focus {

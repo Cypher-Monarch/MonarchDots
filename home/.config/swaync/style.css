@@ -5,32 +5,32 @@
 
 :root {
   /* Surfaces */
-  --surface: #19120c;
-  --surface-container: #261e18;
-  --surface-container-low: #221a14;
-  --surface-container-high: #312822;
-  --surface-container-highest: #3c332c;
+  --surface: #1a1110;
+  --surface-container: #271d1c;
+  --surface-container-low: #231918;
+  --surface-container-high: #322826;
+  --surface-container-highest: #3d3231;
 
   /* Text */
-  --on-surface: #efe0d6;
-  --on-surface-variant: #d6c3b6;
+  --on-surface: #f1dedc;
+  --on-surface-variant: #d8c2bf;
 
   /* Primary — Gruvbox Yellow */
-  --primary: #ffb77b;
-  --primary-container: #6c3a06;
-  --on-primary-container: #ffdcc2;
+  --primary: #ffb4ab;
+  --primary-container: #73332e;
+  --on-primary-container: #ffdad6;
 
   /* Secondary */
-  --secondary: #e3c0a6;
-  --secondary-container: #5a422e;
+  --secondary: #e7bdb8;
+  --secondary-container: #5d3f3c;
 
   /* Tertiary */
-  --tertiary: #c4cb97;
-  --tertiary-container: #444a22;
+  --tertiary: #e0c38c;
+  --tertiary-container: #584419;
 
   /* Borders */
-  --outline: #9e8e82;
-  --outline-variant: #51443b;
+  --outline: #a08c8a;
+  --outline-variant: #534341;
 
   /* Error */
   --error: #ffb4ab;

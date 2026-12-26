@@ -1,41 +1,69 @@
+
 {
   "layer": "top",
   "position": "top",
-  "height": 32,
+  "height": 38,
+  "margin-top": 7,
+  "margin-left": 14,
+  "margin-right": 14,
+  "spacing": 6,
+
   "include": [
     "~/.config/waybar/themes/dynamic/modules.jsonc"
   ],
 
-  "modules-left": ["clock", "bluetooth", "custom/vpn", "custom/cava", "tray"],
-  "modules-center": ["hyprland/workspaces"],
-  "modules-right": ["group/hardware", "battery", "pulseaudio", "network", "custom/notification", "custom/exit"],
+  "modules-left": [
+    "custom/launcher",
+    "custom/vpn",
+    "custom/cava",
+    "custom/weather",
+    "custom/colorpicker"
+  ],
+
+  "modules-center": [
+    "hyprland/workspaces",
+    "clock",
+    "bluetooth"
+  ],
+
+  "modules-right": [
+    "tray",
+    "network",
+    "battery",
+    "custom/volume",
+    "custom/notification",
+    "custom/power"
+  ],
 
   "clock": {
-    "format": "  {:%I:%M:%S %p}",
-    "tooltip-format": "{:%A, %d %B %Y}",
+    "format": "◷  {:%H:%M}",
+    "format-alt": "󰃭  {:%a, %d %b %Y}",
+    "tooltip-format": "<big>{:%A, %d %B %Y}</big>\n<tt>{calendar}</tt>",
     "interval": 1
   },
 
-  "cpu": {
-    "format": " {usage}%",
-    "tooltip": false
-  },
-
-  "memory": {
-    "format": " {used:0.1f}G/{total:0.1f}G",
-    "tooltip": false
-  },
-
   "battery": {
+    "states": {
+      "warning": 30,
+      "critical": 15
+    },
     "format": "{icon} {capacity}%",
-    "format-icons": ["", "", "", "", ""],
-    "tooltip": false
-  },
-
-  "tray": {
-    "icon-size": 16,
-    "spacing": 6
-  },
-
+    "format-charging": "󰂄 {capacity}%",
+    "format-plugged": "󰚥 {capacity}%",
+    "format-icons": [
+      "󰂎",
+      "󰁺",
+      "󰁻",
+      "󰁼",
+      "󰁽",
+      "󰁾",
+      "󰁿",
+      "󰂀",
+      "󰂁",
+      "󰂂",
+      "󰁹"
+    ],
+    "tooltip": true
+  }
 }
 
