@@ -1,0 +1,104 @@
+
+# ─────────────────────────────────────────────
+# Halloy — Dynamic Matugen Theme
+# Generated automatically by Matugen
+# ─────────────────────────────────────────────
+
+[general]
+background = "{{colors.surface.default.hex}}"
+border = "{{colors.outline_variant.default.hex}}"
+horizontal_rule = "{{colors.outline_variant.default.hex}}"
+horizontal_rule_text = "{{colors.on_surface_variant.default.hex}}"
+scrollbar = "{{colors.outline.default.hex}}"
+unread_indicator = "{{colors.primary.default.hex}}"
+highlight_indicator = "{{colors.tertiary.default.hex}}"
+
+# ─────────────────────────────────────────────
+# Typography / semantic text colours
+# ─────────────────────────────────────────────
+
+[text]
+primary = "{{colors.on_surface.default.hex}}"
+secondary = "{{colors.on_surface_variant.default.hex}}"
+tertiary = "{{colors.outline.default.hex}}"
+success = "{{colors.tertiary.default.hex}}"
+error = "{{colors.error.default.hex}}"
+warning = "{{colors.secondary.default.hex}}"
+info = "{{colors.primary.default.hex}}"
+debug = "{{colors.outline.default.hex}}"
+trace = "{{colors.outline_variant.default.hex}}"
+
+# ─────────────────────────────────────────────
+# Buttons
+# ─────────────────────────────────────────────
+
+[buttons.primary]
+background = "{{colors.primary_container.default.hex}}"
+background_hover = "{{colors.primary.default.hex}}"
+background_selected = "{{colors.primary.default.hex}}"
+background_selected_hover = "{{colors.primary.default.hex}}"
+border_active = "{{colors.primary.default.hex}}"
+
+[buttons.secondary]
+background = "{{colors.surface_container_high.default.hex}}"
+background_hover = "{{colors.surface_container_highest.default.hex}}"
+background_selected = "{{colors.secondary_container.default.hex}}"
+background_selected_hover = "{{colors.secondary.default.hex}}"
+border_active = "{{colors.outline.default.hex}}"
+
+# ─────────────────────────────────────────────
+# Chat buffer
+# ─────────────────────────────────────────────
+
+[buffer]
+action = "{{colors.tertiary.default.hex}}"
+background = "{{colors.surface.default.hex}}"
+background_text_input = "{{colors.surface_container.default.hex}}"
+background_title_bar = "{{colors.surface_container.default.hex}}"
+border = "{{colors.outline_variant.default.hex}}"
+border_selected = "{{colors.primary.default.hex}}"
+code = "{{colors.tertiary.default.hex}}"
+focus_border = "{{colors.primary.default.hex}}"
+focus_background = "{{colors.surface_container_low.default.hex}}"
+highlight = "{{colors.primary_container.default.hex}}"
+nickname = "{{colors.primary.default.hex}}"
+nickname_offline = "{{colors.outline.default.hex}}"
+self_message = "{{colors.secondary.default.hex}}"
+selection = "{{colors.primary_container.default.hex}}"
+timestamp = "{{colors.outline.default.hex}}"
+topic = "{{colors.tertiary.default.hex}}"
+url = "{{colors.primary.default.hex}}"
+backlog_rule = "{{colors.outline_variant.default.hex}}"
+backlog_rule_text = "{{colors.secondary.default.hex}}"
+date_rule = "{{colors.outline_variant.default.hex}}"
+date_rule_text = "{{colors.tertiary.default.hex}}"
+
+# ─────────────────────────────────────────────
+# Server messages
+# ─────────────────────────────────────────────
+
+[buffer.server_messages]
+default = "{{colors.outline.default.hex}}"
+
+# ─────────────────────────────────────────────
+# IRC text formatting palette
+# ─────────────────────────────────────────────
+
+[formatting]
+white = "{{colors.on_surface.default.hex}}"
+black = "{{colors.surface_container_lowest.default.hex}}"
+blue = "{{colors.primary.default.hex}}"
+green = "{{colors.tertiary.default.hex}}"
+red = "{{colors.error.default.hex}}"
+brown = "{{colors.secondary.default.hex}}"
+magenta = "{{colors.tertiary.default.hex}}"
+orange = "{{colors.secondary.default.hex}}"
+yellow = "{{colors.tertiary_container.default.hex}}"
+lightgreen = "{{colors.tertiary.default.hex}}"
+cyan = "{{colors.secondary.default.hex}}"
+lightcyan = "{{colors.secondary.default.hex}}"
+lightblue = "{{colors.primary.default.hex}}"
+pink = "{{colors.tertiary.default.hex}}"
+grey = "{{colors.outline.default.hex}}"
+lightgrey = "{{colors.on_surface_variant.default.hex}}"
+

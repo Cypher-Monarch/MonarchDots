@@ -79,6 +79,11 @@ output_path = "~/.local/share/themes/dynamic/gtk-4.0/gtk-dark.css"
 input_path = "~/.config/matugen/templates/obs-dynamic.obt"
 output_path = "~/.config/obs-studio/themes/Dynamic.obt"
 
+# halloy
+[templates.halloy]
+input_path = '~/.config/matugen/templates/halloy.toml'
+output_path = '~/.config/halloy/themes/dynamic.toml'
+
 # ─────────────────────────────────────────────
 # APPLICATIONS
 # ─────────────────────────────────────────────
