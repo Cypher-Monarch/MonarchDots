@@ -18,10 +18,10 @@ hl.bind(mainMod .. " + B", hl.dsp.exec_cmd(BROWSER)) -- Open the browser
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(FILEMANAGER)) -- Open the filemanager
 hl.bind(mainMod .. " + CTRL + C", hl.dsp.exec_cmd(CALCULATOR)) -- Open the calculator
 hl.bind(mainMod .. " + CTRL + D", hl.dsp.exec_cmd("discord")) -- Open Discord
-hl.bind(mainMod .. " + C", hl.dsp.exec_cmd("kitty -e nvim")) -- Open NVIM
+hl.bind(mainMod .. " + C", hl.dsp.exec_cmd("zeditor")) -- Open Zed code editor
 hl.bind(mainMod .. " + CTRL + M", hl.dsp.exec_cmd("~/.config/hypr/scripts/launch-music.sh")) -- Open the default music player
 hl.bind(mainMod .. " + ALT + O", hl.dsp.exec_cmd("obs")) -- Open OBS studio
-hl.bind(mainMod .. " + W", hl.dsp.exec_cmd("zen 'https://web.whatsapp.com'")) -- Open whatsapp web
+hl.bind(mainMod .. " + W", hl.dsp.exec_cmd("zapfast")) -- Open whatsapp web
 hl.bind(mainMod .. " + CTRL + V", hl.dsp.exec_cmd("~/.vpn/vpn-toggle.sh")) -- Open custom vpn utility
 hl.bind(mainMod .. " + SHIFT + D", hl.dsp.exec_cmd("~/.config/nwg-dock-hyprland/launch.sh")) -- Toggle the dock
 hl.bind(mainMod .. " + ALT + M", hl.dsp.exec_cmd("eww open --toggle music-widget")) -- Toggle Music Widget
@@ -62,7 +62,6 @@ hl.bind(mainMod .. " + SHIFT + left", hl.dsp.window.resize({ x = -100, y = 0, re
 hl.bind(mainMod .. " + SHIFT + down", hl.dsp.window.resize({ x = 0, y = 100, relative = true })) -- Increase window height with keyboard
 hl.bind(mainMod .. " + SHIFT + up", hl.dsp.window.resize({ x = 0, y = -100, relative = true })) -- Reduce window height with keyboard
 hl.bind(mainMod .. " + G", hl.dsp.group.toggle()) -- Toggle window group
--- bind = $mainMod, K, swapsplit                                                               # Swapsplit
 hl.bind(mainMod .. " + ALT + left", hl.dsp.window.swap({ direction = "left" })) -- Swap tiled window left
 hl.bind(mainMod .. " + ALT + right", hl.dsp.window.swap({ direction = "right" })) -- Swap tiled window right
 hl.bind(mainMod .. " + ALT + up", hl.dsp.window.swap({ direction = "up" })) -- Swap tiled window up
